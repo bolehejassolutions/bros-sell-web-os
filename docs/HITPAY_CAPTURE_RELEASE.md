@@ -56,20 +56,13 @@ The receiver fails closed:
 8. Unrelated event types are ignored.
 9. Production Supabase has no capture-payment-order or webhook-inbox tables from PR #12, and capture tests do not alter customer entitlements.
 
-## Remaining evidence gate
+## Verified payment evidence — 1 December 2026 (MYT)
 
-Wait for the first authentic buyer purchase, unless a controlled purchase is separately authorized later.
+At 11:38:52 MYT the production capture handler logged a `charge.created` event after validating the raw-body signature and merchant. The capture matched HitPay's paid Order #1009 and succeeded MYR100 charge by their provider identifiers. The buyer-email hash matched the order, and the normalized product ID was the BROS SELL variation `a2cfb307-df19-4a44-91ea-1a5ac1b64dc1`.
 
-When the authentic event arrives:
+The [regression fixture](../tests/fixtures/hitpay-paid-store.ts) recreates the verified mapping with fixture identities and a test signature. The capture log retains normalized evidence. Original wire bytes and the provider signature were unavailable for independent replay.
 
-1. fulfil the customer's access through the approved manual path so the customer is not dependent on an unproven automation;
-2. inspect private `BROS_SELL_HITPAY_CAPTURE` evidence and HitPay delivery success;
-3. verify merchant, provider payment identity, order/reference identity, buyer identity, BROS SELL product identity, succeeded status, amount and currency;
-4. never publish the raw customer payload or plaintext buyer email;
-5. add a redacted authentic regression fixture;
-6. only then resume PR #12's migration, exact offer mapping and automatic-entitlement release decision.
-
-Synthetic fixtures prove receiver behavior, not authentic merchant mapping.
+Order #1009 was fulfilled manually. The [paid-access integration](https://github.com/bolehejassolutions/bros-sell-web-os/pull/25) exercises the granting route against isolated fixtures. Production continues to use capture and manual fulfilment pending the [granting release steps](HITPAY_ENTITLEMENT_AUTOMATION.md#production-release-gates).
 
 ## Rollback
 

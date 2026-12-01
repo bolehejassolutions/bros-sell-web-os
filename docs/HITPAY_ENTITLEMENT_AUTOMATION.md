@@ -1,5 +1,9 @@
 # BROS SELL™ HitPay entitlement automation
 
+## Current checkout evidence — 1 December 2026 (MYT)
+
+The [signature-verified production capture for Order #1009](HITPAY_CAPTURE_RELEASE.md#verified-payment-evidence--1-december-2026-myt) confirms the MYR100 checkout and exact BROS SELL variation ID. It clears the current-checkout evidence dependency in the dated records below. The [paid-access integration](https://github.com/bolehejassolutions/bros-sell-web-os/pull/25) tests this mapping with fixture credentials. Optional welcome and reminder email remains a separate release.
+
 ## CURRENT price decision — 9 October 2026 (MYT)
 
 The owner explicitly approved **MYR100 (RM100), one-time**, as the current BROS SELL price in this conversation. This supersedes the earlier RM50 commercial release instructions below and agrees with the public HitPay product inspected at 16:59 MYT on 9 October. The catalogue/editor identifies `a2cfb307-366d-4ebc-9ff4-68b6c718e7d6`; the later inspected #1007 webhook line identifies `a2cfb307-df19-4a44-91ea-1a5ac1b64dc1`. A future reviewed mapping must use the current checkout's verified `line_items[].related_id`, `amount_myr=100` and `currency='MYR'`. Do not seed the catalogue/editor ID as the provider line ID. Current RM100 line-identity confirmation remains required.
@@ -127,7 +131,7 @@ The Developers-page API-key salt must not be used as the registered event endpoi
 - Reject merchant-ID mismatch.
 - Require exact amount and currency match.
 - Require exactly one configured provider product ID mapping.
-- Keep unmatched but valid webhooks in the inbox for investigation; do not guess the product.
+- Keep unmatched but valid webhook evidence in the inbox for investigation. The granting route retains normalized reconciliation fields and event type without copying the full provider payload into the inbox or payment ledger.
 - Idempotency is enforced through webhook fingerprints, provider payment/reference uniqueness and existing entitlement purchase-reference uniqueness.
 - A paid order without a matching Auth account remains paid but unclaimed. Signing in with the purchase email can claim it.
 - Refund automation is not part of this release.
@@ -181,15 +185,15 @@ Before enabling automatic grants:
 
 1. Preserve the dedicated non-granting BROS SELL capture subscription for charge.created.
 2. Classify CLI fixtures as simulated evidence only; do not use them as an authentic merchant/signature test.
-3. Obtain a future genuine organic purchase event, an approved non-funded provider test, or an authenticated provider-approved payment/order/product verification method. Any new funded transaction requires explicit owner approval.
-4. Verify actual merchant identity, successful status, payment/order pair, buyer email, exact product related_id, amount and currency; verify the live webhook HMAC/normalization contract and retain a redacted regression fixture with accurate provenance.
-5. Apply the reviewed payment migration to cyryoirzxpvummckegyh only after that evidence gate passes.
+3. Use the verified Order #1009 capture for the current product-line evidence and retain the redacted fixture for development. Run the granting, retry and purchase-email claim tests against an isolated database.
+4. Test hosted access to `/app` and a protected resource with an isolated payment and confirmed purchase-email account. Check that previously fulfilled purchases keep their existing grants.
+5. Apply the reviewed payment migration to `cyryoirzxpvummckegyh` during the approved production rollout.
 6. Configure server-only Supabase admin credentials, HITPAY_WEBHOOK_SALT and HITPAY_BUSINESS_ID through secure authenticated settings.
-7. Insert exactly one current active mapping using the verified current checkout's provider `line_items[].related_id`, at the owner-approved RM100 offer (`amount_myr=100`, `currency='MYR'`). The observed historical #1007 line ID is a2cfb307-df19-4a44-91ea-1a5ac1b64dc1; a2cfb307-366d-4ebc-9ff4-68b6c718e7d6 is the catalogue/editor ID and must not be substituted. Confirm current provider-line identity before applying; do not change checkout to fit a mapping.
+7. Insert one active HitPay mapping from variation `a2cfb307-df19-4a44-91ea-1a5ac1b64dc1` to `BROS_SELL_CORE/core` using the owner-approved RM100 offer (`amount_myr=100`, `currency='MYR'`). Preserve the current checkout and pricing.
 8. Register/enable the dedicated granting endpoint only after deterministic authentic mapping is verified; preserve CONTENT OS and manual fulfilment.
 9. Verify valid processing, retries, conflicting payment/order identities, wrong product/amount/currency/merchant, invalid signatures and mixed products.
 10. Verify purchase-before-registration and claim by the original confirmed purchase email; one successful purchase creates at most one valid entitlement.
 11. Verify authenticated /app access and one protected resource on the hosted release, independently of isolated CI fixtures.
-12. Merge/release PR #12 only when all gates pass. Deploy optional onboarding separately after private manual-delivery reconciliation and real sender verification.
+12. Use the reviewed integration head from PR #25 for release. Deploy optional onboarding separately after private manual-delivery reconciliation and real sender verification.
 
 Do not change the public checkout or pricing merely to release the backend.

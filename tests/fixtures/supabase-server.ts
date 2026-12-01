@@ -4,6 +4,7 @@ import { readFileSync } from 'node:fs';
 import { PGlite } from '@electric-sql/pglite';
 
 import { fixtureUsers } from './session.ts';
+import { manualEntitlementId, storeVariationId } from './hitpay-paid-store.ts';
 
 const db = new PGlite();
 const fixtureAdminKey = 'local-fixture-payment-admin';
@@ -16,12 +17,13 @@ for (const [key, user] of Object.entries(fixtureUsers)) {
 }
 await db.exec(`
   insert into public.products(code,name) values ('BROS_SELL_WEB_OS','Legacy');
-  insert into public.entitlements(user_id,product_id)
-    select '${fixtureUsers.a.id}', id from public.products where code='BROS_SELL_CORE';
+  insert into public.entitlements(id,user_id,product_id,external_purchase_id)
+    select '${manualEntitlementId}', '${fixtureUsers.a.id}', id, 'hitpay:#fixture-manual'
+    from public.products where code='BROS_SELL_CORE';
   insert into public.entitlements(user_id,product_id)
     select '${fixtureUsers.b.id}', id from public.products where code='BROS_SELL_WEB_OS';
   insert into public.bros_sell_offers(code,product_code,amount_myr,provider_product_id,active)
-    values ('FIXTURE','BROS_SELL_CORE',100,'fixture-product',true);
+    values ('FIXTURE','BROS_SELL_CORE',100,'${storeVariationId}',true);
   create function public.has_active_bros_sell_entitlement(p_product_code text,p_access_level text) returns boolean
   language sql stable security definer set search_path='' as $$
     select exists(select 1 from public.entitlements e join public.products p on p.id=e.product_id
@@ -64,7 +66,7 @@ const server = createServer(async (req,res) => {
     const result=await db.transaction(async tx => {
       await tx.exec('set local role authenticated'); await tx.query("select set_config('request.jwt.claim.sub',$1,true)",[user.id]);
       if (url.pathname === '/rest/v1/bros_sell_payment_orders' && req.method === 'GET') {
-        const orders = await tx.query('select status, entitlement_id from public.bros_sell_payment_orders');
+        const orders = await tx.query('select status, entitlement_id, provider_payload from public.bros_sell_payment_orders');
         return {status:200,data:orders.rows};
       }
       if (url.pathname === '/rest/v1/rpc/claim_bros_sell_paid_orders') {

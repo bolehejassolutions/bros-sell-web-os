@@ -76,7 +76,9 @@ export async function POST(request: Request) {
     p_currency: event.currency,
     p_purchase_email: event.purchaseEmail,
     p_product_ids: event.productIds,
-    p_payload: payload,
+    // Reconciliation fields are stored separately. Keep customer contact and
+    // other unrelated provider fields out of the ledger and inbox payloads.
+    p_payload: { eventObject, eventType },
   });
 
   if (error) {
