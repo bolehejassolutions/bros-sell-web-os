@@ -1,6 +1,8 @@
 # BROS SELL manual fulfilment and access-recovery handoff
 
-Approved operating decisions supplied by the owner on 3 October 2026. Applies to BROS SELL Web OS project `cyryoirzxpvummckegyh` and PR #11. This is the existing manual operating path, not a claim that automatic HitPay provisioning exists.
+Manual operating flow approved on 3 October 2026; commercial-terms wording aligned on 1 November 2026 with the later Primary Drive owner decisions of 11 and 25 October. Applies to BROS SELL Web OS project `cyryoirzxpvummckegyh`. This is the existing manual operating path, not a claim that automatic HitPay provisioning exists.
+
+Current commercial authority: [Primary owner-confirmed HitPay closure and 25 October supersession](https://docs.google.com/document/d/19dUqbfmSqAcNgj5FiFbPMAZfeLFtArewWWuc-Zi1I9s/edit) and the current authenticated merchant fields. Do not restore a retired blanket 30-day marketing promise from this historical handoff. Preserve the terms and rights applicable to each earlier purchase.
 
 ## Responsibilities and customer surfaces
 
