@@ -5,6 +5,7 @@ import { dispatchOnboardingSafely } from '@/lib/onboarding/dispatch';
 import SalesCaseProvider from './sales-case-provider';
 import CaseToolFooter from './case-tool-footer';
 import CaseLink from './case-link';
+import BrandWordmark from '../brand-wordmark';
 
 export default async function WebOSLayout({
   children,
@@ -20,11 +21,8 @@ export default async function WebOSLayout({
       <header className="global-app-header">
         <div className="global-app-header-inner">
           <CaseLink className="global-brand" href="/app" aria-label="BROS SELL Home">
-            <img src="/bros-sell-logo.png" alt="BROS SELL™" />
-            <span>
-              <strong>BROS SELL™</strong>
-              <small>Menjelaskan, bukan Memujuk.</small>
-            </span>
+            <BrandWordmark className="global-brand-wordmark" />
+            <small>Menjelaskan, bukan Memujuk.</small>
           </CaseLink>
           <nav className="global-app-nav" aria-label="BROS SELL">
             <CaseLink className="nav-link" href="/app">Home</CaseLink>
